@@ -23,6 +23,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
+  <!-- Cloudflare Web Analytics: cookie-free visitor stats -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "98fc2470efb74016a966006be4f3b81b"}'></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -232,9 +234,17 @@
         <div class="cta-band">
           <div>
             <h2>Want early updates?</h2>
-            <p>Email us to be notified when our first modules are ready, or to tell us which modules you'd like to see.</p>
+            <p>Get an email when our first products launch. Have a module you'd like to see? <a href="/contact/">Tell us</a>.</p>
           </div>
-          <a class="btn btn-primary" href="mailto:hello@signalpeakinstruments.com?subject=Product%20updates">Get notified</a>
+          <div class="cta-signup">
+          <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/SignalPeakInstruments" method="post" target="_blank">
+            <label class="visually-hidden" for="signup-email-products">Email address</label>
+            <input type="email" name="email" id="signup-email-products" placeholder="you@company.com" autocomplete="email" required>
+            <input type="hidden" name="embed" value="1">
+            <button class="btn btn-primary" type="submit">Get notified</button>
+          </form>
+          <p class="signup-note">Launch updates only. Unsubscribe anytime. See our <a href="/privacy/">privacy policy</a>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -269,7 +279,7 @@
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> Signal Peak Instruments LLC. All rights reserved.</span>
-        <span>hello@signalpeakinstruments.com</span>
+        <span><a href="/privacy/">Privacy</a> · hello@signalpeakinstruments.com</span>
       </div>
     </div>
   </footer>
