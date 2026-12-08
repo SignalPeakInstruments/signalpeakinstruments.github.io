@@ -280,3 +280,9 @@ a:hover { color: var(--accent); }
 /* ---------- Utilities ---------- */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mt-2 { margin-top: 2rem; }
+
+/* Clickable cards */
+.card-link { text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+.card-link:hover { color: inherit; border-color: var(--ink-2); transform: translateY(-2px); }
+.card-link .tag { align-self: flex-start; margin-bottom: 0.9rem; }
+.card-link h3::after { content: " →"; color: var(--accent); }
