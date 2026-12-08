@@ -5,17 +5,17 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --paper: #f6f5f1;
+  --paper: #f3f2ee;
   --surface: #ffffff;
-  --ink: #12151a;
+  --ink: #14171a;
   --ink-2: #3b424d;
   --muted: #6b7380;
   --line: #dedcd5;
   --grid: rgba(18, 21, 26, 0.055);
-  --accent: #d4471a;          /* signal orange */
+  --accent: #d2541e;          /* brand orange */
   --accent-ink: #ffffff;
-  --accent-soft: rgba(212, 71, 26, 0.1);
-  --trace: #d4471a;
+  --accent-soft: rgba(210, 84, 30, 0.1);
+  --trace: #d2541e;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
@@ -29,17 +29,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0f1216;
-    --surface: #161a20;
-    --ink: #eceae4;
+    --paper: #111417;
+    --surface: #181c21;
+    --ink: #f3f2ee;
     --ink-2: #c2c6cc;
     --muted: #8b939e;
     --line: #262b33;
     --grid: rgba(236, 234, 228, 0.045);
-    --accent: #ff6a3d;
-    --accent-ink: #12151a;
-    --accent-soft: rgba(255, 106, 61, 0.12);
-    --trace: #ff6a3d;
+    --accent: #d2541e;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(210, 84, 30, 0.16);
+    --trace: #d2541e;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   }
 }
@@ -112,8 +112,8 @@ a:hover { color: var(--accent); }
 
 .brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; font-weight: 650; letter-spacing: -0.01em; }
 .brand:hover { color: var(--ink); }
-.brand-mark { width: 30px; height: 30px; color: var(--accent); }
-.brand-name small { display: block; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; margin-top: -2px; }
+.brand-logo { height: 42px; width: auto; }
+.site-footer .brand-logo { height: 38px; }
 
 .nav-list { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
 .nav-list a { display: block; padding: 0.5rem 0.85rem; text-decoration: none; font-size: 0.95rem; color: var(--ink-2); border-radius: var(--radius); }
@@ -189,7 +189,7 @@ a:hover { color: var(--accent); }
 .trace .trace-line { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 2.4s cubic-bezier(.6,.05,.3,1) 0.2s forwards; }
 .trace .trace-axis { stroke: var(--line); }
 .trace .trace-label { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
-.trace .trace-peak { fill: var(--trace); opacity: 0; animation: fade 0.4s ease 1.7s forwards; }
+.trace .trace-peak { fill: var(--ink); opacity: 0; animation: fade 0.4s ease 1.7s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes fade { to { opacity: 1; } }
 
