@@ -80,7 +80,10 @@ Then visit <http://localhost:8000>.
 /404.html           Not-found page
 /css/styles.css     All styles (design tokens at the top)
 /js/main.js         Mobile menu and footer year
-/images/            Logo, favicon and product images
+/images/brand/      Logo files (light and dark) and app icons
+/images/social-preview.png  Image shown when the site is shared (1200x630)
+/images/            Product images
+favicon.ico, favicon.svg, apple-touch-icon.png, site.webmanifest  Browser icons
 CNAME               Custom domain for GitHub Pages: do not delete
 ```
 
