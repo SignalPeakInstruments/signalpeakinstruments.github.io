@@ -286,3 +286,10 @@ a:hover { color: var(--accent); }
 .card-link:hover { color: inherit; border-color: var(--ink-2); transform: translateY(-2px); }
 .card-link .tag { align-self: flex-start; margin-bottom: 0.9rem; }
 .card-link h3::after { content: " →"; color: var(--accent); }
+
+/* Long-form text (privacy policy, terms) */
+.prose { max-width: 720px; }
+.prose h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+.prose h3 { font-size: 1.1rem; margin-top: 1.75rem; }
+.prose a { color: var(--accent); }
+.footer-bottom a { color: inherit; }
