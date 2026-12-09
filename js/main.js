@@ -23,6 +23,30 @@
     });
   }
 
+  // 3D viewers: move the camera closer in wide viewers and further back in
+  // narrow ones, so the model fills the frame without being clipped as it rotates.
+  var viewers = document.querySelectorAll("model-viewer[camera-orbit]");
+  function frameViewers() {
+    for (var v = 0; v < viewers.length; v++) {
+      var mv = viewers[v];
+      var box = mv.getBoundingClientRect();
+      if (!box.height) continue;
+      var ratio = box.width / box.height;
+      var radius = ratio >= 1.9 ? "76%" : ratio >= 1.6 ? "88%" : "100%";
+      var parts = mv.getAttribute("camera-orbit").split(/\s+/);
+      parts[2] = radius;
+      mv.setAttribute("camera-orbit", parts.join(" "));
+    }
+  }
+  if (viewers.length) {
+    frameViewers();
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(frameViewers, 150);
+    });
+  }
+
   // Keep the footer copyright year current
   var year = document.querySelectorAll("[data-year]");
   for (var i = 0; i < year.length; i++) {

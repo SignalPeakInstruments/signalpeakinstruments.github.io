@@ -95,3 +95,32 @@ site generator (such as Eleventy or Astro) so they live in one shared template.
 
 See the instructions in the comment at the top of the product grid in
 `products/index.html`. Label unverified specifications as targets.
+
+## Adding a product page with a 3D model
+
+Product pages live at `/products/<slug>/index.html` (see
+`products/dsub-9-breakout/` for the pattern). Each one has:
+
+- **Images** in `/images/products/<slug>/`: `render-1600.jpg` (page and 3D
+  poster), `render-800.jpg` (product card) and `social.jpg` (1200x630 link
+  preview).
+- **A 3D model** at `/products/<slug>/<slug>.glb`, shown with
+  [`<model-viewer>`](https://modelviewer.dev), which is self-hosted at
+  `/js/vendor/model-viewer.min.js` so no third-party servers are contacted.
+
+To make the web GLB from a Fusion export (GLB preferred, OBJ/MTL also works):
+
+```sh
+cd tools/model-convert
+npm install
+node convert.mjs path/to/MODEL-SHELL.glb ../../products/<slug>/<slug>.glb
+```
+
+Fusion's own GLB export is several times larger than needed; the script merges
+and compresses it without changing how it looks.
+
+Keep GLB files under about 5 MB. Remember the model file is public: anyone can
+download it.
+
+Then add the page to `sitemap.xml` and link it from `products/index.html`.
+

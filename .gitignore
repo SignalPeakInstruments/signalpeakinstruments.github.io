@@ -11,3 +11,6 @@ desktop.ini
 # Local scratch
 *.tmp
 *.log
+
+# Tooling
+node_modules/
