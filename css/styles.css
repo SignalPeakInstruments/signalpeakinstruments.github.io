@@ -348,3 +348,12 @@ a:hover { color: var(--accent); }
 .product-card-link .more { margin-top: auto; padding-top: 1rem; font-weight: 600; color: var(--accent); }
 .product-media.photo { background: #e8e7e2; }
 .product-media.photo img { object-fit: contain; }
+
+/* Comparison tables */
+.table-scroll { overflow-x: auto; }
+.compare-table { max-width: none; min-width: 560px; }
+.compare-table thead th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-top: 1px solid var(--line); }
+.compare-table th, .compare-table td { padding-right: 1.25rem; width: auto; }
+.compare-table tbody th { color: var(--ink); font-family: var(--font-mono); font-size: 0.9rem; }
+.compare-table a { color: var(--accent); }
+.page-header .breadcrumb { margin-bottom: 1.25rem; }
