@@ -1,0 +1,15 @@
+{
+  "name": "signal-peak-model-convert",
+  "private": true,
+  "description": "Convert Fusion OBJ/MTL exports into web-ready GLB files for <model-viewer>.",
+  "type": "module",
+  "scripts": {
+    "convert": "node convert.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4",
+    "@gltf-transform/extensions": "^4",
+    "@gltf-transform/functions": "^4",
+    "obj2gltf": "^3"
+  }
+}
