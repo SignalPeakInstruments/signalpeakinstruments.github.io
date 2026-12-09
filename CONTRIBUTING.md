@@ -108,13 +108,16 @@ Product pages live at `/products/<slug>/index.html` (see
   [`<model-viewer>`](https://modelviewer.dev), which is self-hosted at
   `/js/vendor/model-viewer.min.js` so no third-party servers are contacted.
 
-To make the GLB from a Fusion OBJ/MTL export:
+To make the web GLB from a Fusion export (GLB preferred, OBJ/MTL also works):
 
 ```sh
 cd tools/model-convert
 npm install
-node convert.mjs path/to/MODEL.obj ../../products/<slug>/<slug>.glb
+node convert.mjs path/to/MODEL-SHELL.glb ../../products/<slug>/<slug>.glb
 ```
+
+Fusion's own GLB export is several times larger than needed; the script merges
+and compresses it without changing how it looks.
 
 Keep GLB files under about 5 MB. Remember the model file is public: anyone can
 download it.
