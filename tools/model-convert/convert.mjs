@@ -3,6 +3,7 @@
 //   npm install
 //   node convert.mjs path/to/MODEL.glb ../../products/<slug>/<slug>.glb
 //   node convert.mjs path/to/MODEL.obj ../../products/<slug>/<slug>.glb
+//   node convert.mjs --simplify path/to/MODEL.glb out.glb   (for dense models)
 //
 // What it does:
 //   - GLB input (preferred): already in metres with correct colours; only optimized
@@ -10,16 +11,20 @@
 //     linear glTF colours (otherwise colours look washed out)
 //   - gives steel, aluminium and gold-pin materials a metallic finish
 //   - centres the model, merges meshes and quantizes vertices to shrink the file
+//   - with --simplify, also removes geometry detail too small to see (~0.4 mm)
 //   - avoids Draco/meshopt compression, which would make the viewer download a
 //     decoder from Google's servers
 import obj2gltf from 'obj2gltf';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { center, dedup, flatten, join, prune, quantize, weld } from '@gltf-transform/functions';
+import { center, dedup, flatten, join, prune, quantize, simplify, weld } from '@gltf-transform/functions';
+import { MeshoptSimplifier } from 'meshoptimizer';
 
-const [input, output] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const doSimplify = args.includes('--simplify');
+const [input, output] = args.filter((a) => !a.startsWith('--'));
 if (!input || !output) {
-  console.error('Usage: node convert.mjs <input.obj> <output.glb>');
+  console.error('Usage: node convert.mjs [--simplify] <input.glb|input.obj> <output.glb>');
   process.exit(1);
 }
 
@@ -49,6 +54,11 @@ for (const m of root.listMaterials()) {
   m.setMetallicFactor(metal ? 0.9 : 0.0).setRoughnessFactor(metal ? 0.35 : 0.6);
 }
 
-await doc.transform(center({ pivot: 'below' }), dedup(), flatten(), join(), weld(), prune(), quantize());
+const steps = [center({ pivot: 'below' }), dedup(), flatten(), join(), weld()];
+if (doSimplify) {
+  await MeshoptSimplifier.ready;
+  steps.push(simplify({ simplifier: MeshoptSimplifier, ratio: 0, error: 0.0004, lockBorder: true }));
+}
+await doc.transform(...steps, prune(), quantize());
 await io.write(output, doc);
 console.log(`Wrote ${output}`);
