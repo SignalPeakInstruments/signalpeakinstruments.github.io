@@ -118,6 +118,8 @@ node convert.mjs path/to/MODEL-SHELL.glb ../../products/<slug>/<slug>.glb
 
 Fusion's own GLB export is several times larger than needed; the script merges
 and compresses it without changing how it looks.
+For dense models (lots of pins or fine detail), add `--simplify` before the
+input path to drop detail too small to see; check the result in the viewer.
 
 Keep GLB files under about 5 MB. Remember the model file is public: anyone can
 download it.
